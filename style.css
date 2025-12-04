@@ -1,0 +1,402 @@
+:root {
+    /* Цвета в стиле Black/Space Gray Apple */
+    --apple-bg: #f5f5f7; /* Светло-серый фон */
+    --apple-card-bg: #ffffff; /* Белый фон карточек */
+    --apple-text: #1d1d1f; /* Темный текст */
+    --apple-dark-accent: #000000; /* Черный акцент */
+    --apple-shadow: 0 8px 30px rgba(0, 0, 0, 0.12); /* Более выраженная, но мягкая тень */
+    --apple-radius: 14px;
+    --priority-high: #ff3b30; /* Красный */
+    --priority-medium: #ff9500; /* Оранжевый */
+    --priority-low: #34c759; /* Зеленый */
+}
+
+/* Общие стили и переходы */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--apple-bg);
+    color: var(--apple-text);
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Стилизация текста */
+.bold-text {
+    font-weight: 700;
+}
+
+.italic-text {
+    font-style: italic;
+}
+
+/* ---------------------------------------------------- */
+/* Стили кнопок и форм в стиле Dark Apple */
+/* ---------------------------------------------------- */
+
+.apple-button {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.primary-dark-button {
+    background-color: var(--apple-dark-accent);
+    color: white;
+}
+
+.primary-dark-button:hover {
+    background-color: #333333;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.primary-dark-button:active {
+    background-color: #1a1a1a;
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.secondary-dark-button {
+    background-color: #e5e5ea;
+    color: var(--apple-text);
+}
+
+.secondary-dark-button:hover {
+    background-color: #d1d1d6;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.apple-input, .apple-select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #d1d1d6;
+    border-radius: 8px;
+    font-size: 16px;
+    color: var(--apple-text);
+    background-color: var(--apple-card-bg);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.apple-input:focus, .apple-select:focus {
+    outline: none;
+    border-color: var(--apple-dark-accent);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------------------------------------------------- */
+/* Экран Загрузки (Preloader) */
+/* ---------------------------------------------------- */
+
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--apple-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    /* Размытие в движении при исчезновении */
+    transition: opacity 0.5s ease 0.2s, filter 0.5s ease 0.2s;
+}
+
+.preloader.hidden {
+    opacity: 0;
+    pointer-events: none;
+    filter: blur(5px);
+}
+
+.dots-container {
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    /* Черные точки */
+    background-color: var(--apple-dark-accent); 
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+}
+
+/* ---------------------------------------------------- */
+/* Экран Приветствия и Анимации Выплывания */
+/* ---------------------------------------------------- */
+
+@keyframes fadeInMoveUp {
+    from { opacity: 0; transform: translateY(15px); filter: blur(2px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.welcome-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--apple-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.welcome-screen:not(.hidden) {
+    opacity: 1;
+    visibility: visible;
+}
+
+.welcome-content {
+    max-width: 400px;
+    padding: 40px;
+    background-color: var(--apple-card-bg);
+    border-radius: var(--apple-radius);
+    box-shadow: var(--apple-shadow);
+}
+
+/* Анимации выплывания с задержками */
+.fade-in-logo { animation: fadeInMoveUp 0.6s ease-out 0.2s backwards; }
+.fade-in-title { animation: fadeInMoveUp 0.6s ease-out 0.4s backwards; }
+.fade-in-text { animation: fadeInMoveUp 0.6s ease-out 0.6s backwards; }
+.fade-in-button { animation: fadeInMoveUp 0.6s ease-out 0.8s backwards; }
+
+
+.welcome-screen h1.logo {
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--apple-dark-accent);
+    margin-bottom: 5px;
+}
+
+.welcome-screen h2 {
+    font-size: 32px;
+    font-weight: 400; /* Немного тоньше */
+    margin-bottom: 15px;
+}
+
+.welcome-screen .description {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #636366; /* Серый текст */
+}
+
+/* ---------------------------------------------------- */
+/* Основное Приложение (Kanban) */
+/* ---------------------------------------------------- */
+
+.kanban-board {
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translateY(10px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.kanban-board.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px 0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.app-header .logo {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--apple-dark-accent);
+    margin-right: 10px;
+}
+
+.app-title {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.add-button {
+    font-size: 20px;
+    padding: 5px 15px;
+    line-height: 1.5;
+}
+
+.board-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.column {
+    background-color: var(--apple-card-bg);
+    padding: 20px;
+    border-radius: var(--apple-radius);
+    box-shadow: var(--apple-shadow);
+    min-height: 500px;
+}
+
+.column h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--apple-text);
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-count {
+    background-color: #e5e5ea;
+    color: #636366;
+    font-size: 14px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+/* Стили карточки задачи */
+.task-card {
+    background-color: var(--apple-card-bg);
+    border: 1px solid #e5e5ea;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: grab;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.task-card:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.task-card.dragging {
+    opacity: 0.4;
+    cursor: grabbing;
+}
+
+.task-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.task-card p {
+    font-size: 14px;
+    color: #8e8e93;
+    margin-bottom: 10px;
+}
+
+.priority-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+}
+
+.priority-high { background-color: var(--priority-high); }
+.priority-medium { background-color: var(--priority-medium); }
+.priority-low { background-color: var(--priority-low); }
+
+.task-list {
+    min-height: 10px;
+}
+
+/* ---------------------------------------------------- */
+/* Модальное Окно */
+/* ---------------------------------------------------- */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3); /* Более темный фон для контраста */
+    backdrop-filter: blur(5px); /* Эффект размытия фона */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal:not(.hidden) {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--apple-card-bg);
+    padding: 30px;
+    border-radius: var(--apple-radius);
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); /* Выраженная тень модального окна */
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.modal:not(.hidden) .modal-content {
+    transform: scale(1);
+}
+
+.modal-content h4 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}

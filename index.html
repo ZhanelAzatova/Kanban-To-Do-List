@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div id="preloader" class="preloader">
+        <div class="dots-container">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <div id="welcome-screen" class="welcome-screen hidden">
+        <div class="welcome-content">
+            <h1 class="logo fade-in-logo">KB</h1>
+            <h2 class="fade-in-title">Kanban To-Do <span class="bold-text">List</span></h2>
+            <p class="description fade-in-text">
+                Организуйте задачи. Drag & Drop. <span class="italic-text">Фильтры</span>.
+            </p>
+            <button id="start-button" class="apple-button fade-in-button">Начать</button>
+        </div>
+    </div>
+
+    <div id="main-app" class="kanban-board hidden">
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="logo">KB</h1>
+                <span class="app-title">Kanban To-Do List</span>
+            </div>
+            <div class="controls">
+                <select id="priority-filter" class="apple-select">
+                    <option value="all">Все приоритеты</option>
+                    <option value="high">Высокий</option>
+                    <option value="medium">Средний</option>
+                    <option value="low">Низкий</option>
+                </select>
+                <button id="add-task-btn" class="apple-button primary-dark-button add-button">+</button>
+            </div>
+        </header>
+
+        <main class="board-columns">
+            <div class="column" data-status="backlog">
+                <h3>Backlog <span class="task-count">0</span></h3>
+                <div class="task-list" id="backlog-list"></div>
+            </div>
+
+            <div class="column" data-status="doing">
+                <h3>Doing <span class="task-count">0</span></h3>
+                <div class="task-list" id="doing-list"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <h3>Done <span class="task-count">0</span></h3>
+                <div class="task-list" id="done-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="task-modal" class="modal hidden">
+        <div class="modal-content apple-card">
+            <h4>Добавить новую задачу</h4>
+            <input type="text" id="task-title" placeholder="Название задачи" class="apple-input">
+            <textarea id="task-description" placeholder="Описание задачи (необязательно)" class="apple-input"></textarea>
+            <select id="task-priority" class="apple-select">
+                <option value="high">Высокий приоритет</option>
+                <option value="medium">Средний приоритет</option>
+                <option value="low">Низкий приоритет</option>
+            </select>
+            <div class="modal-actions">
+                <button id="save-task-btn" class="apple-button primary-dark-button">Сохранить</button>
+                <button id="close-modal-btn" class="apple-button secondary-dark-button">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
